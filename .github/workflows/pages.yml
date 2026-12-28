@@ -1,0 +1,53 @@
+name: GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "questions.json"
+      - "template.docx"
+      - "exporter.py"
+      - "scripts/prepare_demo.py"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Подготовить вопросы и шаблон Word
+        run: |
+          python -m pip install docxtpl==0.20.2
+          cp -r docs _site
+          cp questions.json _site/
+          python -m scripts.prepare_demo
+      - name: Добавить библиотеку упаковки DOCX и её лицензию
+        run: |
+          curl -fsSL --retry 3 https://registry.npmjs.org/fflate/-/fflate-0.8.2.tgz -o fflate.tgz
+          echo "61fd5061e2fc8e5e3e3129f7f2fec7bd78a313e1bf4becbf1cc1cc9998d141dc  fflate.tgz" | sha256sum -c -
+          tar -xOf fflate.tgz package/umd/index.js > _site/fflate.js
+          tar -xOf fflate.tgz package/LICENSE > _site/fflate-LICENSE.txt
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: publish
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>Генератор экзаменационных билетов по Python</title>
+  <meta name="description" content="Соберите от 1 до 100 билетов по Python. В каждом два вопроса по теории и одно практическое задание. Скачайте документ Word для печати.">
+  <meta property="og:title" content="Генератор экзаменационных билетов">
+  <meta property="og:description" content="Соберите билеты по Python и скачайте их в Word прямо в браузере.">
+  <meta property="og:image" content="https://ersiemore.github.io/exam-ticket-generator/images/cover.png">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="fflate.js"></script>
+  <script defer src="word.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5.5 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2.5 0 4.5-3.5M14.5 9Q16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="images/icon.svg" width="38" height="38" alt="">Билеты</a>
+    <nav>
+      <a href="#desktop">Версия для ПК</a>
+      <a href="https://github.com/ersiemore/exam-ticket-generator">GitHub <svg class="out"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap generator" aria-labelledby="title">
+      <div class="controls">
+        <h1 id="title">Генератор<br>экзаменационных<br><span>билетов<svg viewBox="0 0 230 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 Q92 -2 223 8 Q148 5 83 15"/></svg></span></h1>
+        <p class="intro">В каждом билете два вопроса по теории Python и одно практическое задание.</p>
+        <div class="settings">
+          <label for="count">Количество билетов <small>От 1 до 100</small></label>
+          <div class="stepper">
+            <button id="less" aria-label="Уменьшить количество" disabled>−</button>
+            <input type="number" min="1" max="100" step="1" inputmode="numeric" id="count" value="5" disabled>
+            <button id="more" aria-label="Увеличить количество" disabled>+</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="download" disabled><svg><use href="#save"/></svg>Скачать Word</button>
+          <button id="mix" disabled><svg><use href="#shuffle"/></svg>Перемешать</button>
+        </div>
+        <p class="error" role="alert" id="error"></p>
+        <noscript>Включите JavaScript для генерации или скачайте готовый пример ниже.</noscript>
+      </div>
+      <div class="stack">
+        <article class="card">
+          <div class="card-head">
+            <h2 id="number">Билет № 01</h2>
+            <span class="subject">Python</span>
+          </div>
+          <ol id="items" aria-live="polite" aria-atomic="true">
+            <li><span>Теория</span><div>Что возвращает срез a[1:4]?</div></li>
+            <li><span>Теория</span><div>Что такое список?</div></li>
+            <li><span>Практика</span><div>Посчитать гласные в строке</div></li>
+          </ol>
+          <div class="paging">
+            <span id="position">1 из 5</span>
+            <div>
+              <button id="prev" aria-label="Предыдущий билет" disabled><svg><use href="#arrow"/></svg></button>
+              <button id="next" aria-label="Следующий билет" disabled><svg><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="desktop">
+      <div class="wrap desktop-body">
+        <div>
+          <div class="eyebrow">Python + PySide6</div>
+          <h2>Версия для компьютера</h2>
+          <p>Составляйте билеты без интернета. Замените вопросы в <code>questions.json</code> и оформите шапку в <code>template.docx</code> под свой предмет.</p>
+          <div class="actions">
+            <a href="https://github.com/ersiemore/exam-ticket-generator/releases/latest/download/ExamTickets-windows-x64.zip"><svg><use href="#save"/></svg>Windows x64</a>
+            <a href="https://github.com/ersiemore/exam-ticket-generator/releases/latest/download/ExamTickets-linux-x64.tar.gz"><svg><use href="#save"/></svg>Linux x64</a>
+          </div>
+          <p class="small">Распакуйте архив целиком и запустите ExamTickets. Для macOS есть <a href="https://github.com/ersiemore/exam-ticket-generator#из-исходников">инструкция по запуску из исходников</a>.</p>
+          <div class="samples">
+            <svg><use href="#file"/></svg>Пример для печати
+            <a href="examples/example.pdf">PDF</a>
+            <a href="examples/example.docx" download>Word</a>
+          </div>
+        </div>
+        <a class="preview" href="images/tickets.png"><img src="images/tickets.png" width="758" height="700" alt="Окно настольной программы с двумя билетами"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Курсовой проект <a href="https://github.com/ersiemore">@ersiemore</a></span>
+    <a href="https://github.com/ersiemore/exam-ticket-generator#readme">Инструкция <svg class="out"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
