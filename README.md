@@ -1,100 +1,130 @@
-# Генератор экзаменационных билетов
+[![Генератор экзаменационных билетов на Python с экспортом в Word](docs/images/cover.png)](https://ersiemore.github.io/exam-ticket-generator/)
 
-Программа на Python для преподавателя. Составляет билеты из списка вопросов, показывает их в окне и сохраняет в Word по шаблону для печати.
+<p align="center">
+  <strong><a href="https://ersiemore.github.io/exam-ticket-generator/">Составить билеты в браузере</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/ersiemore/exam-ticket-generator/releases/latest">Скачать программу</a>
+  &nbsp; · &nbsp; <a href="https://ersiemore.github.io/exam-ticket-generator/examples/example.pdf">Посмотреть пример PDF</a>
+</p>
 
-## Возможности
+<p align="center">
+  <a href="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/tests.yml"><img src="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/tests.yml/badge.svg" alt="Тесты"></a>
+  <a href="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/build.yml"><img src="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/build.yml/badge.svg" alt="Сборка Windows и Linux"></a>
+  <a href="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/pages.yml"><img src="https://github.com/ersiemore/exam-ticket-generator/actions/workflows/pages.yml/badge.svg" alt="Публикация демо"></a>
+</p>
 
-- Окно с выбором количества билетов (от 1 до 100) и просмотром вопросов.
-- В каждом билете 2 вопроса по теории и 1 практическое задание, без повторов внутри билета.
-- Экспорт в Word: 5 билетов на листе А4, с шапкой и линией для разрезания.
-- Шапку и оформление можно менять прямо в `template.docx`, не трогая код.
-- Консольная версия, в которой можно получить новые вопросы по тексту лекции с помощью ИИ. В список попадают только те, что одобрил преподаватель.
-- Интернет и ключ нужны только для ИИ.
+Преподаватель выбирает количество билетов и получает готовый документ Word. В каждом билете **два разных вопроса по теории и одно практическое задание**. В комплекте 23 вопроса и задания по Python. Для другого предмета можно заменить список вопросов и отредактировать шаблон в Word.
 
-## Установка
+## Попробовать без установки
 
-Нужен Python 3.10 или новее. Команды выполняются в папке программы.
+Откройте [генератор](https://ersiemore.github.io/exam-ticket-generator/), задайте от 1 до 100 билетов и пролистайте их стрелками. Кнопка **Перемешать** создаёт новый набор. **Скачать Word** сохраняет все билеты в одном файле `tickets.docx`. Документ формируется в браузере, ключ API не нужен.
 
-Windows:
+<details>
+<summary>Посмотреть веб-версию</summary>
 
-```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-```
+[![Веб-версия с выбором количества билетов и просмотром вопросов](docs/images/web.png)](https://ersiemore.github.io/exam-ticket-generator/)
 
-Linux и macOS:
+</details>
 
-```
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+## Настольная программа
 
-## Запуск
+| Создание билетов | Просмотр вопросов |
+|:---:|:---:|
+| [![Окно PySide6 с двумя готовыми билетами](docs/images/tickets.png)](docs/images/tickets.png) | [![Вопросы по теории и практические задания в окне программы](docs/images/questions.png)](docs/images/questions.png) |
 
-| | Windows | Linux и macOS |
+| Платформа | Скачать | Запустить |
 |---|---|---|
-| Окно | `.venv\Scripts\python gui.py` | `.venv/bin/python gui.py` |
-| Консоль | `.venv\Scripts\python main.py` | `.venv/bin/python main.py` |
+| Windows x64 | [Архив ZIP](https://github.com/ersiemore/exam-ticket-generator/releases/latest/download/ExamTickets-windows-x64.zip) | `ExamTickets.exe` |
+| Linux x64 | [Архив TAR.GZ](https://github.com/ersiemore/exam-ticket-generator/releases/latest/download/ExamTickets-linux-x64.tar.gz) | `./ExamTickets` |
+| macOS | [Исходный код](https://github.com/ersiemore/exam-ticket-generator/archive/refs/heads/main.zip) | [Инструкция для Python](#из-исходников) |
 
-В окне укажите количество билетов и нажмите «Создать билеты». Билеты появятся в окне и сохранятся в `tickets.docx` в папке программы. Консольная версия дополнительно сохраняет `tickets.txt`.
+1. Распакуйте архив целиком в папку, куда можно сохранять файлы. Готовые сборки работают без интернета и установки Python.
+2. Откройте программу, укажите количество и нажмите **Создать билеты**.
+3. В этой же папке откройте `tickets.docx` в Word или LibreOffice. Для следующего набора закройте документ. Если хотите сохранить предыдущий, сначала переименуйте его.
 
-При каждом создании файлы с билетами перезаписываются. Перед этим закройте `tickets.docx` в Word, иначе Windows не даст его перезаписать.
+Сборка Linux подготовлена на Ubuntu 24.04. На более старых системах можно запустить программу из исходников.
 
-## Шаблон билета
+## Как выглядит результат
 
-Файл `template.docx` открывается в Word или LibreOffice. Обычный текст (колледж, предмет, группа, руководитель) можно менять свободно. Метки в фигурных скобках заполняет программа:
+[Открыть лист А4 в PDF](https://ersiemore.github.io/exam-ticket-generator/examples/example.pdf) · [Скачать редактируемый DOCX](https://ersiemore.github.io/exam-ticket-generator/examples/example.docx)
 
-| Метка | Что подставляется |
-|---|---|
-| `{{ ticket.number }}` | номер билета |
-| `{{ loop.index }}` | номер вопроса |
-| `{{ q.text }}` | текст вопроса |
-| `{%p if loop.index0 is divisibleby 5 %}` | новый лист после каждых 5 билетов |
+Шаблон рассчитан на пять билетов на листе с линиями для разрезания. Вопросы в разных билетах могут повторяться. Если формулировки длинные, проверьте разбиение на страницы перед печатью.
 
-## Вопросы
+### Свой предмет и вопросы
 
-Вопросы хранятся в `questions.json`:
+Откройте [questions.json](questions.json) в текстовом редакторе. Сохраните список в UTF-8. Для генерации нужны как минимум две разные записи с типом `теория` и одна с типом `практика`.
 
 ```json
-{"text": "Что такое список?", "type": "теория"}
+[
+  {"type": "теория", "text": "Что такое список?"},
+  {"type": "теория", "text": "Что делает метод append()?"},
+  {"type": "практика", "text": "Переверните строку."}
+]
 ```
 
-Тип вопроса: `теория` или `практика`.
+В [template.docx](template.docx) замените название учебного заведения в обеих шапках, предмет, группу и имя преподавателя. Сохраните все метки в фигурных скобках.
 
-## Настройка ИИ
+<details>
+<summary>Как устроен шаблон Word</summary>
 
-Нужна только для пункта 3 в консольной версии.
-
-1. Создать ключ на сайте openrouter.ai в разделе Keys.
-2. Скопировать файл `.env.example`, назвать копию `.env` и вписать в неё ключ.
-3. Поместить текст лекции в `lecture.txt`.
-
-Используются бесплатные модели, поэтому ответ может занять несколько минут.
-
-## Файлы
-
-| Файл | Назначение |
+| Метка | Назначение |
 |---|---|
-| `gui.py` | окно программы |
-| `main.py` | консольная версия |
-| `generator.py` | составление билетов |
-| `exporter.py` | сохранение билетов в Word и текстовый файл |
-| `storage.py` | чтение и запись вопросов |
-| `ai_service.py` | запрос к ИИ, разбор ответа, одобрение вопросов |
-| `template.docx` | шаблон билетов для печати |
-| `questions.json` | вопросы |
-| `lecture.txt` | текст лекции для ИИ |
-| `requirements.txt` | нужные библиотеки |
-| `.env.example` | образец файла с ключом |
+| `{{ ticket.number }}` | Номер билета |
+| `{{ loop.index }}` | Номер вопроса в билете |
+| `{{ q.text }}` | Текст вопроса |
+| `{%p if loop.index0 is divisibleby 5 %}` | Начало очередной группы из пяти билетов |
 
-## Ограничения
+</details>
 
-- Один и тот же вопрос может встретиться в разных билетах.
-- ИИ может ошибаться, поэтому его вопросы проверяет преподаватель.
+## Из исходников
 
-## Что можно улучшить
+Понадобится Python 3.10 или новее. Скачайте [архив с кодом](https://github.com/ersiemore/exam-ticket-generator/archive/refs/heads/main.zip) и распакуйте его или клонируйте репозиторий.
 
-- равномерно распределять вопросы по билетам;
-- добавлять и удалять вопросы в окне;
-- перенести работу с ИИ в окно;
-- добавить предметы, темы и сложность вопросов.
+```bash
+git clone https://github.com/ersiemore/exam-ticket-generator.git
+cd exam-ticket-generator
+```
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe gui.py
+```
+
+**Linux и macOS**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python gui.py
+```
+
+Замените `gui.py` на `main.py` в последней команде для запуска консольного меню. Консоль дополнительно сохраняет билеты в `tickets.txt`.
+
+### Вопросы по тексту лекции
+
+В консольной версии есть дополнительный пункт **3. Добавить вопросы с помощью ИИ**. Только он требует интернет и личный ключ OpenRouter.
+
+1. Скопируйте [.env.example](.env.example) в `.env`. Укажите свой ключ в переменной `OPENROUTER_API_KEY`. Храните этот файл только на компьютере.
+2. Поместите лекцию в [lecture.txt](lecture.txt). При выборе пункта 3 её текст отправляется в OpenRouter. Используйте материал, который можно передавать внешнему сервису.
+3. Просмотрите предложенные вопросы. В `questions.json` добавятся только те, на которые вы ответили **да**.
+
+## Устройство проекта
+
+| Файлы | За что отвечают |
+|---|---|
+| [gui.py](gui.py), [main.py](main.py) | Окно PySide6 и консольное меню |
+| [generator.py](generator.py), [storage.py](storage.py) | Выбор вопросов и работа с JSON |
+| [exporter.py](exporter.py) | Сохранение в Word через docxtpl и в текстовый файл |
+| [ai_service.py](ai_service.py) | Запрос к OpenRouter и проверка предложенных вопросов |
+| [docs](docs), [scripts/prepare_demo.py](scripts/prepare_demo.py) | Страница GitHub Pages и подготовка макета из шаблона программы |
+| [tests](tests), [GitHub Actions](.github/workflows) | Автоматические тесты, сборка программ и публикация сайта |
+
+Тесты проверяют состав билета, обработку неполного списка, чтение и запись JSON, экспорт в TXT и DOCX, а также разбор ответа ИИ без обращения к API. Запустите их в активированном виртуальном окружении.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Веб-версия использует шрифт [Manrope](docs/fonts/LICENSE.txt) и библиотеку [fflate](https://ersiemore.github.io/exam-ticket-generator/fflate-LICENSE.txt) для упаковки документа Word.
