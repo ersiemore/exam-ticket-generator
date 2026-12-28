@@ -1,0 +1,24 @@
+# Ключ и личные файлы
+.env
+Курсовая*.docx
+
+# Окружение и служебные файлы
+.venv/
+.idea/
+__pycache__/
+.~lock.*
+*.zip
+
+# Готовые билеты, их создаёт программа
+tickets.txt
+tickets.docx
+
+# Локальные сборки и тесты
+build/
+dist/
+*.spec
+.coverage
+.pytest_cache/
+_site/
+.env.*
+!.env.example

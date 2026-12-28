@@ -1,0 +1,5 @@
+requests
+python-dotenv
+docxtpl
+PySide6-Essentials
+
